@@ -1,0 +1,5 @@
+{
+  "name": "gray-theme-for-claude",
+  "owner": { "name": "Nicola Masotti" },
+  "plugins": [{ "name": "gray-theme-for-claude", "source": "./" }]
+}

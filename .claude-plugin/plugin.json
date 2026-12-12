@@ -1,0 +1,9 @@
+{
+  "name": "gray-theme-for-claude",
+  "version": "0.1.0",
+  "description": "A gray dark theme for the Claude desktop app: #1e1e1e background, #d0d0d0 text and a monospaced font. No pure black and no pure white, so text smears less while scrolling on VA monitors.",
+  "author": { "name": "Nicola Masotti" },
+  "homepage": "https://github.com/nicolamasotti/gray-theme-for-claude",
+  "repository": "https://github.com/nicolamasotti/gray-theme-for-claude",
+  "license": "MIT"
+}
