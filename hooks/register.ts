@@ -193,20 +193,12 @@ const PALETTES = {
 
 type LookName = keyof typeof PALETTES
 
-// Like a terminal: a monospaced font (the app offers only a generic one,
-// not a named font), 14 points, a little heavier so thin strokes keep
-// their brightness while scrolling.
-const TYPE = {
-  Text: { fontFamily: ['mono'], fontSize: 14, lineHeight: 22, fontWeight: 'medium' },
-  Heading: { fontFamily: ['mono'] },
-  ToolUse: { fontFamily: ['mono'] },
-} as const
-
-// What a look adds to the type. VS Dark puts your messages in a box like a
-// VS Code input field: square corners, the sidebar's gray, a thin border.
+// The looks keep the app's own fonts, so the conversation reads like the
+// message box and the rest of the window. A look may still shape its rows:
+// VS Dark puts your messages in a box like a VS Code input field, with
+// square corners, the sidebar's gray and a thin border.
 const STYLES: Partial<Record<LookName, ThemeSetArgs['style']>> = {
   'vs-dark': {
-    ...TYPE,
     UserMessage: { backgroundColor: '#252526', borderColor: '#3c3c3c', borderWidth: 1, radius: 2 },
   },
 }
@@ -239,7 +231,8 @@ const paint = async ($: EngineInterface, name: LookName): Promise<void> => {
     $.ui.toast(unpainted)
   }
   try {
-    const set = await $.theme.set({ colors: colors.theme, style: STYLES[name] ?? TYPE })
+    const style = STYLES[name]
+    const set = await $.theme.set({ colors: colors.theme, ...(style === undefined ? {} : { style }) })
 
     $.ui.status(set.isDrawn ? undefined : set.reason)
   } catch (error) {

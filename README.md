@@ -1,6 +1,6 @@
 # Dark themes for Claude
 
-Eleven dark themes for the Claude desktop app, after popular editor themes. You switch between them with one command. None of them uses pure black or pure white, and all of them set a monospaced font for messages.
+Eleven dark themes for the Claude desktop app, after popular editor themes. You switch between them with one command. None of them uses pure black or pure white. They change colors and keep the app's own fonts.
 
 This is an unofficial mod, not made or endorsed by Anthropic.
 
@@ -60,7 +60,7 @@ In the desktop app, where `/plugin` doesn't run: click **+** next to the prompt 
 
 ## Customize
 
-The themes are in [`hooks/register.ts`](hooks/register.ts), one entry each in `PALETTES`: a page color and up to three lighter surfaces, three text colors, and five role colors (accent, danger, success, warning and a fifth for highlights). To add a theme, add an entry; the command lists it at once. `DEFAULT` names the theme a session gets before anyone runs the command, and `TYPE` sets the font.
+The themes are in [`hooks/register.ts`](hooks/register.ts), one entry each in `PALETTES`: a page color and up to three lighter surfaces, three text colors, and five role colors (accent, danger, success, warning and a fifth for highlights). To add a theme, add an entry; the command lists it at once. `DEFAULT` names the theme a session gets before anyone runs the command, and `STYLES` can shape a theme's rows, as VS Dark does with your messages.
 
 `tests/look.test.ts` checks that every theme paints and that the command switches between them. Run it with `claude plugin test .`.
 
