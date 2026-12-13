@@ -1,5 +1,6 @@
 {
-  "name": "gray-theme-for-claude",
+  "name": "dark-themes-for-claude",
   "owner": { "name": "Nicola Masotti" },
-  "plugins": [{ "name": "gray-theme-for-claude", "source": "./" }]
+  "description": "Dark themes for the Claude desktop app, made for VA monitors.",
+  "plugins": [{ "name": "dark-themes-for-claude", "source": "./" }]
 }
